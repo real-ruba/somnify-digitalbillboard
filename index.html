@@ -2,24 +2,18 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="color-scheme" content="light" />
   <title>SOMNIFY EARBUDS — 3D Interactive Lecture-Transfer Billboard</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Space Grotesk, JetBrains Mono & Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
 
   <style>
     /* ==========================================================================
-       WARM CREAM / SAND EDITORIAL & MULTI-COLORED EEG PALETTE
-       Warm Cream / Sand: #EFE9DA / #F5EFE0
-       Editorial Charcoal Ink: #1A1D20
-       Matte Hardware: #1B2026 / #2A313A with Electric Cobalt/Cyan LED #1E78FF / #27A8FF
-       EEG Waves: #D95338 (AWAKE), #E0A82E (LIGHT), #537A76 (DEEP), #3B6FA8 (REM)
+       SELF-CONTAINED WARM CREAM / SAND EDITORIAL & MULTI-COLORED EEG PALETTE
+       Zero external CSS dependencies so every mobile & desktop browser renders
+       the exact cream card, 4-stage EEG graph, earbuds, and twin-post stand.
        ========================================================================== */
     :root {
+      color-scheme: light;
       --screen-bg: #F5EFE0;
       --screen-bg-2: #EFE9DA;
       --ink-main: #1A1D20;
@@ -37,75 +31,131 @@
       --ticker-text: #F5EFE0;
       --halo-color: rgba(30, 120, 255, 0.24);
       --shimmer-tint: rgba(255, 255, 255, 0.25);
-      --geo-opacity: 0.78;
-      --font-display: 'Space Grotesk', sans-serif;
+      --font-display: 'Space Grotesk', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
     }
 
-    body {
+    html, body {
       margin: 0;
-      font-family: 'Inter', sans-serif;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      max-height: 100dvh;
+      overflow: hidden;
+      font-family: var(--font-sans);
       background:
         radial-gradient(circle at 82% 68%, rgba(245, 158, 66, 0.36) 0%, rgba(180, 83, 52, 0.16) 28%, transparent 56%),
         linear-gradient(180deg, #1b588e 0%, #2b74ab 34%, #5d8da8 64%, #b57d5c 86%, #4a3742 100%);
       color: #F5EFE0;
-      min-height: 100vh;
-      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    body {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 14px;
     }
 
     /* ==========================================================================
-       COMPACT 3D BILLBOARD RIG, FIVE OVERHEAD SPOTLIGHTS & TWIN SUPPORT POSTS
+       TWILIGHT-TO-AMBER CITY SKYLINE BACKDROP
        ========================================================================== */
+    .skyline-backdrop {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .sky-glow-amber {
+      position: absolute;
+      right: 0;
+      bottom: 80px;
+      width: 34rem;
+      height: 20rem;
+      border-radius: 9999px;
+      background: rgba(251, 191, 36, 0.24);
+      filter: blur(60px);
+    }
+
+    .sky-glow-cyan {
+      position: absolute;
+      left: 25%;
+      top: 48px;
+      width: 24rem;
+      height: 18rem;
+      border-radius: 9999px;
+      background: rgba(125, 211, 252, 0.15);
+      filter: blur(60px);
+    }
+
+    .skyline-svg {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 17rem;
+      display: block;
+    }
+
+    @media (min-width: 640px) {
+      .skyline-svg {
+        height: 23rem;
+      }
+    }
+
+    /* ==========================================================================
+       NON-SCROLLING VIEWPORT STAGE & 3D BILLBOARD RIG
+       ========================================================================== */
+    .viewport-main {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
     .scene-stage {
       perspective: 1400px;
       transform-style: preserve-3d;
-    }
-
-    .billboard-rig {
-      transform-style: preserve-3d;
-      transform: rotateY(-3deg) rotateX(1.5deg);
-      transition: transform 0.16s ease-out;
-      will-change: transform;
+      position: relative;
+      width: 100%;
+      max-width: 780px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
     }
 
     .volumetric-halo {
-      background: radial-gradient(circle at 50% 48%, var(--halo-color), rgba(245, 158, 66, 0.18) 55%, transparent 75%);
-      filter: blur(50px);
-      pointer-events: none;
-    }
-
-    .billboard-chassis {
-      position: relative;
-      background: linear-gradient(180deg, #1B2026 0%, #2A313A 100%);
-      border: 2px solid #2c3540;
-      box-shadow:
-        0 20px 45px rgba(0, 0, 0, 0.62),
-        0 0 36px rgba(15, 23, 42, 0.5);
-    }
-
-    .neon-rim {
       position: absolute;
-      inset: -3px;
-      border-radius: 0.72rem;
-      padding: 2px;
-      background: linear-gradient(125deg, var(--rim-1), var(--rim-2), var(--rim-3), var(--rim-1));
-      background-size: 300% 300%;
-      animation: rimFlow 7s linear infinite;
-      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
+      top: 10%;
+      width: 84%;
+      height: 70%;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 50% 48%, var(--halo-color), rgba(245, 158, 66, 0.18) 55%, transparent 75%);
+      filter: blur(48px);
       pointer-events: none;
-      z-index: 25;
-      opacity: 0.8;
     }
 
-    @keyframes rimFlow {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
+    .billboard-rig {
+      position: relative;
+      width: 100%;
+      transform-style: preserve-3d;
+      transform: rotateY(-3deg) rotateX(1.5deg);
+      transform-origin: center center;
+      transition: transform 0.16s ease-out;
+      will-change: transform;
     }
 
     /* 5 Overhead Floodlight Arms & Fixtures Along Top Edge */
@@ -128,8 +178,8 @@
     }
 
     .spotlight-head {
-      width: 30px;
-      height: 11px;
+      width: 26px;
+      height: 9px;
       background: linear-gradient(180deg, #2A313A 0%, #1B2026 100%);
       border: 1px solid rgba(255, 255, 255, 0.25);
       border-radius: 3px;
@@ -152,64 +202,74 @@
 
     .spotlight-arm {
       width: 2.5px;
-      height: 14px;
+      height: 11px;
       background: #1B2026;
       border-left: 1px solid rgba(255, 255, 255, 0.14);
     }
 
     .spotlight-beam {
       position: absolute;
-      top: 12px;
-      width: 64px;
-      height: 36px;
+      top: 10px;
+      width: 56px;
+      height: 30px;
       background: linear-gradient(180deg, rgba(255, 249, 224, 0.22) 0%, rgba(255, 249, 224, 0) 100%);
       clip-path: polygon(34% 0%, 66% 0%, 100% 100%, 0% 100%);
       pointer-events: none;
     }
 
-    /* Compact Twin Sturdy Dark Support Posts */
-    .twin-posts-layer {
-      display: flex;
-      justify-content: space-between;
-      padding: 0 18%;
-      margin-top: -2px;
+    /* Outer Steel Billboard Chassis */
+    .billboard-chassis {
       position: relative;
-      z-index: 5;
-      pointer-events: none;
-    }
-
-    .billboard-post {
-      width: 16px;
-      height: 54px;
-      background: linear-gradient(90deg, #11151a 0%, #2A313A 42%, #1B2026 78%, #0e1217 100%);
-      border-left: 1px solid rgba(255, 255, 255, 0.14);
-      border-right: 1px solid rgba(0, 0, 0, 0.8);
-      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.55);
-      position: relative;
+      background: linear-gradient(180deg, #1B2026 0%, #2A313A 100%);
+      border: 2px solid #2c3540;
+      border-radius: 12px;
+      padding: 6px;
+      box-shadow:
+        0 20px 45px rgba(0, 0, 0, 0.62),
+        0 0 36px rgba(15, 23, 42, 0.5);
     }
 
     @media (min-width: 640px) {
-      .billboard-post {
-        width: 20px;
-        height: 64px;
-      }
-      .spotlight-head {
-        width: 28px;
-        height: 10px;
-      }
-      .spotlight-arm {
-        height: 13px;
+      .billboard-chassis {
+        padding: 9px;
       }
     }
 
+    .neon-rim {
+      position: absolute;
+      inset: -3px;
+      border-radius: 13px;
+      padding: 2px;
+      background: linear-gradient(125deg, var(--rim-1), var(--rim-2), var(--rim-3), var(--rim-1));
+      background-size: 300% 300%;
+      animation: rimFlow 7s linear infinite;
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      z-index: 25;
+      opacity: 0.85;
+    }
+
+    @keyframes rimFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Inner Warm Cream / Sand LED Display Surface */
     .led-screen {
       position: relative;
-      background: linear-gradient(135deg, var(--screen-bg) 0%, var(--screen-bg-2) 100%);
-      color: var(--ink-main);
+      background: linear-gradient(135deg, #F5EFE0 0%, #EFE9DA 100%);
+      background-color: #F5EFE0;
+      color: #1A1D20;
+      border-radius: 8px;
       overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
-    /* LED Pixel-Grid Matrix Overlay */
     .led-matrix-overlay {
       position: absolute;
       inset: 0;
@@ -219,10 +279,9 @@
       background-size: 4px 4px, 100% 4px;
       pointer-events: none;
       z-index: 22;
-      opacity: 0.55;
+      opacity: 0.52;
     }
 
-    /* Hologram Shimmer Sweep */
     .holo-shimmer::after {
       content: "";
       position: absolute;
@@ -249,12 +308,320 @@
       55%, 100% { left: 135%; }
     }
 
+    /* Editorial Bauhaus Geometric Shapes */
     .geo-layer {
-      opacity: var(--geo-opacity);
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      z-index: 0;
+      opacity: 0.78;
       pointer-events: none;
     }
 
-    /* Floating Earbuds & Glowing Cobalt/Cyan LED Accents */
+    .geo-circle-amber {
+      position: absolute;
+      top: -42px;
+      right: 22%;
+      width: 120px;
+      height: 120px;
+      border-radius: 9999px;
+      background: rgba(224, 168, 46, 0.25);
+    }
+
+    .geo-rect-blue {
+      position: absolute;
+      top: 14px;
+      right: 18px;
+      width: 68px;
+      height: 145px;
+      background: rgba(59, 111, 168, 0.2);
+      border: 1px solid rgba(26, 29, 32, 0.1);
+    }
+
+    .geo-arc-rust {
+      position: absolute;
+      bottom: 26px;
+      right: 52px;
+      width: 82px;
+      height: 82px;
+      border-top-left-radius: 9999px;
+      background: rgba(217, 83, 56, 0.72);
+    }
+
+    .geo-block-sage {
+      position: absolute;
+      bottom: 26px;
+      right: 14px;
+      width: 42px;
+      height: 78px;
+      background: rgba(83, 122, 118, 0.75);
+    }
+
+    /* Main Content Layout (Responsive 1-col mobile, 12-col desktop) */
+    .screen-content-grid {
+      position: relative;
+      z-index: 10;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      padding: 12px 14px;
+      align-items: center;
+    }
+
+    @media (min-width: 768px) {
+      .screen-content-grid {
+        grid-template-columns: 7fr 5fr;
+        gap: 14px;
+        padding: 18px 20px;
+      }
+    }
+
+    .copy-column {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge-pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: #D95338;
+      color: #F5EFE0;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+    }
+
+    .slide-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 700;
+      border: 1px solid rgba(26, 29, 32, 0.25);
+      color: #1A1D20;
+      background: rgba(239, 233, 218, 0.92);
+    }
+
+    .billboard-headline {
+      margin: 0;
+      font-family: var(--font-display);
+      color: #1A1D20;
+      font-size: 1.25rem;
+      font-weight: 800;
+      line-height: 1.02;
+      letter-spacing: -0.025em;
+      text-transform: uppercase;
+    }
+
+    @media (min-width: 640px) {
+      .billboard-headline {
+        font-size: 1.65rem;
+      }
+    }
+
+    .subheadline-text {
+      margin: 5px 0 0 0;
+      font-size: 11px;
+      line-height: 1.38;
+      font-weight: 500;
+      color: #2E343B;
+    }
+
+    @media (min-width: 640px) {
+      .subheadline-text {
+        font-size: 12.5px;
+      }
+    }
+
+    /* 4-Stage EEG Visualizer Box */
+    .eeg-card {
+      border-radius: 8px;
+      padding: 7px 9px;
+      background: rgba(245, 239, 224, 0.96);
+      color: #1A1D20;
+      border: 1px solid rgba(26, 29, 32, 0.2);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .eeg-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      font-family: var(--font-mono);
+      font-size: 8.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 5px;
+    }
+
+    .eeg-header-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: #1E78FF;
+    }
+
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background: #27A8FF;
+      display: inline-block;
+      animation: pulseDot 1.6s ease-in-out infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.35); }
+    }
+
+    .eeg-body {
+      display: grid;
+      grid-template-columns: 54px 1fr;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .eeg-labels {
+      font-family: var(--font-mono);
+      font-size: 8.5px;
+      font-weight: 700;
+      line-height: 1.22;
+    }
+
+    .lbl-awake { color: #D95338; }
+    .lbl-light { color: #D4971C; }
+    .lbl-deep  { color: #537A76; }
+    .lbl-rem   { color: #3B6FA8; }
+
+    .eeg-canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: 44px;
+      border-radius: 6px;
+      background: #EFE9DA;
+      border: 1px solid rgba(26, 29, 32, 0.16);
+      overflow: hidden;
+    }
+
+    .eeg-window-highlight {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 34%;
+      width: 34%;
+      background: rgba(59, 111, 168, 0.12);
+      border-left: 1px solid rgba(59, 111, 168, 0.32);
+      border-right: 1px solid rgba(59, 111, 168, 0.32);
+      pointer-events: none;
+    }
+
+    #eegCanvas {
+      display: block;
+      width: 100%;
+      height: 44px;
+    }
+
+    /* CTA & Motto Row */
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-top: 2px;
+    }
+
+    .cta-pill {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 7px;
+      background: #1A1D20;
+      color: #F5EFE0;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .motto-text {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: rgba(26, 29, 32, 0.9);
+    }
+
+    /* Product Showcase Column (Earbuds + Charging Case) */
+    .product-column {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .product-stage {
+      position: relative;
+      width: 150px;
+      height: 145px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @media (min-width: 640px) {
+      .product-stage {
+        width: 185px;
+        height: 175px;
+      }
+    }
+
+    .product-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      display: block;
+    }
+
+    .hardware-tag {
+      position: absolute;
+      bottom: -2px;
+      left: 50%;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      background: #1B2026;
+      color: #F5EFE0;
+      font-family: var(--font-mono);
+      font-size: 8px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      border: 1px solid rgba(39, 168, 255, 0.55);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+
     .earbud-float-left {
       animation: floatLeft 4.4s ease-in-out infinite;
     }
@@ -263,30 +630,18 @@
     }
     @keyframes floatLeft {
       0%, 100% { transform: translateY(0px) rotate(-4deg); }
-      50% { transform: translateY(-7px) rotate(-1deg); }
+      50% { transform: translateY(-6px) rotate(-1deg); }
     }
     @keyframes floatRight {
       0%, 100% { transform: translateY(0px) rotate(4deg); }
-      50% { transform: translateY(-8px) rotate(1deg); }
+      50% { transform: translateY(-7px) rotate(1deg); }
     }
 
     .cyan-led-glow {
-      filter: drop-shadow(0 0 6px #1E78FF) drop-shadow(0 0 14px #27A8FF);
-      animation: ledPulse 2.6s ease-in-out infinite;
-    }
-    @keyframes ledPulse {
-      0%, 100% { opacity: 0.85; }
-      50% { opacity: 1; }
+      filter: drop-shadow(0 0 5px #1E78FF) drop-shadow(0 0 12px #27A8FF);
     }
 
-    /* Billboard Display Typography & Kinetic Wave */
-    .billboard-headline {
-      font-family: var(--font-display);
-      color: var(--ink-main);
-      line-height: 0.98;
-      letter-spacing: -0.025em;
-    }
-
+    /* Kinetic Typography Wave */
     .kinetic-wave .char-span {
       display: inline-block;
       animation: kineticFloat 2.5s ease-in-out infinite;
@@ -294,50 +649,160 @@
     }
 
     @keyframes kineticFloat {
-      0%, 100% {
-        transform: translateY(0px);
-      }
-      50% {
-        transform: translateY(-5px);
-      }
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
     }
 
     .slide-fade {
-      animation: slideEnter 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      animation: slideEnter 0.38s cubic-bezier(0.16, 1, 0.3, 1);
     }
     @keyframes slideEnter {
-      0% { opacity: 0.25; transform: translateY(8px); }
+      0% { opacity: 0.25; transform: translateY(6px); }
       100% { opacity: 1; transform: translateY(0); }
     }
 
-    /* Bottom LED Ticker */
+    /* Slide Navigation Bar */
+    .nav-controls-bar {
+      position: relative;
+      z-index: 10;
+      padding: 4px 14px 8px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .dots-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .billboard-dot {
+      height: 7px;
+      width: 7px;
+      border-radius: 9999px;
+      border: none;
+      padding: 0;
+      background: rgba(26, 29, 32, 0.28);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .billboard-dot.active {
+      width: 22px;
+      background: #1E78FF;
+    }
+
+    .buttons-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .nav-btn {
+      padding: 4px 9px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      background: rgba(245, 239, 224, 0.94);
+      color: #1A1D20;
+      border: 1px solid rgba(26, 29, 32, 0.22);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      background: #1A1D20;
+      color: #F5EFE0;
+    }
+
+    .auto-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background: #1E78FF;
+      display: inline-block;
+    }
+
+    .auto-dot.paused {
+      background: #D95338;
+    }
+
+    /* Bottom Scrolling LED Ticker */
     .ticker-bar {
-      background: var(--ticker-bg);
-      color: var(--ticker-text);
+      position: relative;
+      z-index: 10;
+      background: #1A1D20;
+      color: #F5EFE0;
+      border-top: 1px solid rgba(0, 0, 0, 0.18);
+      padding: 6px 0;
+      overflow: hidden;
     }
 
     .ticker-track {
       display: flex;
       width: max-content;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
       animation: tickerCrawl 34s linear infinite;
+    }
+
+    .ticker-segment {
+      margin: 0 20px;
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
     }
 
     @keyframes tickerCrawl {
       0% { transform: translateX(0%); }
       100% { transform: translateX(-50%); }
     }
+
+    /* Twin Sturdy Dark Support Posts */
+    .twin-posts-layer {
+      display: flex;
+      justify-content: space-between;
+      padding: 0 18%;
+      margin-top: -2px;
+      position: relative;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .billboard-post {
+      width: 16px;
+      height: 44px;
+      background: linear-gradient(90deg, #11151a 0%, #2A313A 42%, #1B2026 78%, #0e1217 100%);
+      border-left: 1px solid rgba(255, 255, 255, 0.14);
+      border-right: 1px solid rgba(0, 0, 0, 0.8);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.55);
+    }
+
+    @media (min-width: 640px) {
+      .billboard-post {
+        width: 20px;
+        height: 58px;
+      }
+    }
   </style>
 </head>
-<body class="relative min-h-screen flex items-center justify-center p-3 sm:p-6 selection:bg-[#27A8FF] selection:text-[#1A1D20]">
+<body>
 
   <!-- Twilight-to-Amber City Skyline Backdrop with Tall Central Tower -->
-  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
-    <!-- Warm Horizon Glow on Right Sky -->
-    <div class="absolute right-0 bottom-20 w-[34rem] h-80 rounded-full bg-amber-400/25 blur-3xl"></div>
-    <div class="absolute left-1/4 top-12 w-96 h-72 rounded-full bg-sky-300/15 blur-3xl"></div>
+  <div class="skyline-backdrop" aria-hidden="true">
+    <div class="sky-glow-amber"></div>
+    <div class="sky-glow-cyan"></div>
 
-    <!-- Distant City Skyline & Lit Windows Behind the Billboard -->
-    <svg class="absolute bottom-0 left-0 w-full h-72 sm:h-96" viewBox="0 0 1440 420" preserveAspectRatio="none">
+    <svg class="skyline-svg" viewBox="0 0 1440 420" preserveAspectRatio="none">
       <!-- Tall Central Spire / Tower -->
       <rect x="704" y="42" width="4" height="88" fill="#cbd5e1" opacity="0.62" />
       <rect x="699" y="88" width="14" height="42" fill="#64748b" opacity="0.72" />
@@ -378,16 +843,14 @@
   </div>
 
   <!-- ======================================================================
-       CLEAN COMPACT 3D BILLBOARD ON TWIN-POST & FIVE-SPOTLIGHT STAND
+       NON-SCROLLING 3D BILLBOARD ON TWIN-POST & FIVE-SPOTLIGHT STAND
        ====================================================================== -->
-  <main class="relative z-10 w-full max-w-2xl sm:max-w-3xl flex flex-col items-center">
-    <div id="sceneStage" class="scene-stage relative w-full flex flex-col items-center">
+  <main class="viewport-main">
+    <div id="sceneStage" class="scene-stage">
 
-      <!-- Volumetric Ambient Glow -->
-      <div class="volumetric-halo absolute top-6 w-[84%] h-[68%] rounded-full"></div>
+      <div class="volumetric-halo"></div>
 
-      <!-- Interactive Tilting Billboard & Stand Rig -->
-      <div id="billboardRig" class="billboard-rig relative w-full scale-90 sm:scale-95 origin-top">
+      <div id="billboardRig" class="billboard-rig">
 
         <!-- 5 Overhead Floodlight Arms & Fixtures Along Top Edge -->
         <div class="spotlight-bar" aria-hidden="true">
@@ -419,97 +882,85 @@
         </div>
 
         <!-- Outer Steel Billboard Chassis -->
-        <div class="billboard-chassis rounded-lg p-1.5 sm:p-2.5">
+        <div class="billboard-chassis">
           <div class="neon-rim"></div>
 
           <!-- Inner Display Face (Warm Cream / Sand #F5EFE0 / #EFE9DA) -->
-          <div id="ledScreen" class="led-screen holo-shimmer rounded-md min-h-[260px] sm:min-h-[295px] flex flex-col justify-between relative">
+          <div id="ledScreen" class="led-screen holo-shimmer">
 
-            <!-- LED Pixel Matrix Overlay -->
             <div class="led-matrix-overlay"></div>
 
             <!-- Editorial Bauhaus Geometric Accents -->
-            <div class="geo-layer absolute inset-0 overflow-hidden z-0">
-              <div class="absolute -top-12 right-[23%] w-32 h-32 sm:w-44 sm:h-44 rounded-full bg-[#E0A82E] opacity-25"></div>
-              <div class="absolute top-4 right-4 sm:right-8 w-16 sm:w-24 h-36 sm:h-44 bg-[#3B6FA8]/20 border border-[#1A1D20]/10"></div>
-              <div class="absolute bottom-7 right-12 sm:right-20 w-20 sm:w-28 h-20 sm:h-28 rounded-tl-full bg-[#D95338] opacity-75"></div>
-              <div class="absolute bottom-7 right-3 sm:right-7 w-11 sm:w-14 h-20 sm:h-24 bg-[#537A76] opacity-75"></div>
-              <div class="hidden sm:block absolute top-4 left-4 w-px h-28 bg-[#1A1D20]/15"></div>
-              <div class="hidden sm:block absolute top-10 left-2.5 w-3 h-3 rounded-full bg-[#27A8FF]"></div>
-              <div class="hidden sm:block absolute bottom-14 left-3 w-3 h-3 rounded-full bg-[#D95338]"></div>
+            <div class="geo-layer">
+              <div class="geo-circle-amber"></div>
+              <div class="geo-rect-blue"></div>
+              <div class="geo-arc-rust"></div>
+              <div class="geo-block-sage"></div>
             </div>
 
             <!-- Main Billboard Content Grid -->
-            <div id="screenContentArea" class="relative z-10 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-3 p-3.5 sm:p-5 items-center slide-fade">
+            <div id="screenContentArea" class="screen-content-grid slide-fade">
 
-              <!-- Left Copy & Multi-Colored EEG Visualizer Column (7 cols) -->
-              <div class="lg:col-span-7 flex flex-col justify-between h-full space-y-2">
-                <div class="flex flex-wrap items-center gap-1.5">
-                  <span id="displayBadge"
-                    class="px-2.5 py-0.5 rounded-full text-[9px] sm:text-[10px] font-mono font-bold uppercase tracking-wider shadow-sm"
-                    style="background: var(--badge-bg); color: var(--badge-text);">
+              <!-- Left Copy & Multi-Colored EEG Visualizer Column -->
+              <div class="copy-column">
+                <div class="badge-row">
+                  <span id="displayBadge" class="badge-pill">
                     SLEEP IN CLASS? • 1 NIGHT BEFORE EXAM?
                   </span>
-                  <span id="slideIndicatorPill"
-                    class="px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-mono font-bold border border-[#1A1D20]/25 text-[#1A1D20] bg-[#EFE9DA]/90">
+                  <span id="slideIndicatorPill" class="slide-pill">
                     SLIDE 01 / 06
                   </span>
                 </div>
 
-                <div class="my-auto">
-                  <h1 id="displayHeadline"
-                    class="billboard-headline kinetic-wave text-xl sm:text-3xl md:text-[2rem] font-bold uppercase tracking-tight">
+                <div>
+                  <h1 id="displayHeadline" class="billboard-headline kinetic-wave">
                     ENTIRE LECTURES TRANSFERRED WHILE SLEEPING
                   </h1>
-                  <p id="displaySubheadline"
-                    class="mt-1.5 text-[11px] sm:text-xs md:text-sm font-medium max-w-lg leading-snug"
-                    style="color: var(--ink-sub);">
+                  <p id="displaySubheadline" class="subheadline-text">
                     Doze off during a lecture or only have one night before your exam? Play your lecture class audio while sleeping—Somnify transfers the full lesson straight into your brain.
                   </p>
                 </div>
 
-                <!-- Multi-Colored 4-Stage EEG Sleep-Cycle Waveform Visualizer (AWAKE / LIGHT / DEEP / REM) -->
-                <div class="rounded-lg p-2 sm:p-2.5 bg-[#F5EFE0]/95 text-[#1A1D20] border border-[#1A1D20]/20 shadow-md backdrop-blur-md">
-                  <div class="flex items-center justify-between text-[9px] font-mono uppercase tracking-wider mb-1">
-                    <span class="flex items-center gap-1.5 text-[#1E78FF] font-bold">
-                      <span class="w-1.5 h-1.5 rounded-full bg-[#27A8FF] animate-ping"></span>
+                <!-- Multi-Colored 4-Stage EEG Sleep-Cycle Waveform Visualizer -->
+                <div class="eeg-card">
+                  <div class="eeg-header">
+                    <span class="eeg-header-left">
+                      <span class="live-dot"></span>
                       EEG SLEEP-CYCLE SENSING • LECTURE AUDIO → BRAIN
                     </span>
-                    <span id="eegActiveWindowLabel" class="text-[#1A1D20] font-bold">
+                    <span id="eegActiveWindowLabel">
                       LECTURE AUDIO → BRAIN: ACTIVE
                     </span>
                   </div>
-                  <div class="grid grid-cols-12 items-center gap-1.5">
-                    <div class="col-span-3 sm:col-span-2 text-[8px] sm:text-[9px] font-mono leading-tight space-y-0.5 font-semibold">
-                      <div class="text-[#D95338] font-bold">AWAKE</div>
-                      <div class="text-[#E0A82E] font-bold">LIGHT</div>
-                      <div class="text-[#537A76] font-bold">DEEP ●</div>
-                      <div class="text-[#3B6FA8] font-bold">REM ●</div>
+                  <div class="eeg-body">
+                    <div class="eeg-labels">
+                      <div class="lbl-awake">AWAKE</div>
+                      <div class="lbl-light">LIGHT</div>
+                      <div class="lbl-deep">DEEP ●</div>
+                      <div class="lbl-rem">REM ●</div>
                     </div>
-                    <div class="col-span-9 sm:col-span-10 h-10 rounded-md bg-[#EFE9DA] overflow-hidden relative border border-[#1A1D20]/15">
-                      <div class="absolute top-0 bottom-0 left-[34%] w-[34%] bg-[#3B6FA8]/12 border-x border-[#3B6FA8]/30 pointer-events-none"></div>
-                      <canvas id="eegCanvas" class="w-full h-full block"></canvas>
+                    <div class="eeg-canvas-wrap">
+                      <div class="eeg-window-highlight"></div>
+                      <canvas id="eegCanvas"></canvas>
                     </div>
                   </div>
                 </div>
 
                 <!-- CTA & Motto Row -->
-                <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
-                  <span id="displayCtaBtn"
-                    class="px-3 py-1.5 rounded-lg text-[10px] sm:text-[11px] font-bold uppercase tracking-wider shadow-md inline-block"
-                    style="background: var(--cta-bg); color: var(--cta-text);">
+                <div class="cta-row">
+                  <span id="displayCtaBtn" class="cta-pill">
                     TRANSFER LECTURE TONIGHT
                   </span>
-                  <span id="displayMotto" class="text-[9px] sm:text-[10px] font-mono font-bold uppercase tracking-widest text-[#1A1D20]/90">
+                  <span id="displayMotto" class="motto-text">
                     ZERO-EFFORT. ZERO-PANIC. ZERO-SCREEN.
                   </span>
                 </div>
               </div>
 
-              <!-- Right Product Showcase Column: Dark Matte Somnify Earbuds + Case with Cobalt/Cyan LED (5 cols) -->
-              <div class="lg:col-span-5 flex flex-col items-center justify-center relative">
-                <div class="relative w-full max-w-[185px] sm:max-w-[210px] aspect-square flex items-center justify-center">
-                  <svg viewBox="0 0 360 360" class="w-full h-full overflow-visible" aria-label="Somnify Earbuds and Charging Case with Glowing Cobalt/Cyan LED Rim">
+              <!-- Right Product Showcase Column: Dark Matte Somnify Earbuds + Case -->
+              <div class="product-column">
+                <div class="product-stage">
+                  <svg viewBox="0 0 360 360" class="product-svg" aria-label="Somnify Earbuds and Charging Case with Glowing Cobalt/Cyan LED Rim">
                     <defs>
                       <radialGradient id="matteBody" cx="35%" cy="28%" r="72%">
                         <stop offset="0%" stop-color="#2A313A" />
@@ -527,7 +978,6 @@
                       </linearGradient>
                     </defs>
 
-                    <!-- Lecture Audio-to-Brain Transfer Rings -->
                     <circle cx="180" cy="115" r="95" fill="none" stroke="#1E78FF" stroke-width="1.2" stroke-dasharray="5 7" opacity="0.45" />
                     <circle cx="180" cy="115" r="125" fill="none" stroke="#3B6FA8" stroke-width="1" stroke-dasharray="3 9" opacity="0.32" />
 
@@ -549,7 +999,7 @@
                       <path d="M 64 18 C 40 26, 28 58, 40 94" fill="none" stroke="url(#cyanSeam)" stroke-width="4.2" stroke-linecap="round" class="cyan-led-glow" />
                     </g>
 
-                    <!-- Charging Case with Soft Drop Shadow -->
+                    <!-- Charging Case -->
                     <g transform="translate(76, 178)">
                       <ellipse cx="104" cy="145" rx="86" ry="11" fill="rgba(26, 29, 32, 0.24)" />
                       <rect x="6" y="10" width="196" height="130" rx="65" fill="url(#matteBody)" stroke="#27A8FF" stroke-opacity="0.35" stroke-width="2" />
@@ -559,41 +1009,38 @@
                     </g>
                   </svg>
 
-                  <div class="absolute -bottom-1 left-1/2 -translate-x-1/2 whitespace-nowrap px-2.5 py-0.5 rounded-full bg-[#1B2026] text-[#F5EFE0] text-[8px] sm:text-[9px] font-mono uppercase tracking-wider border border-[#27A8FF]/50 shadow-lg">
+                  <div class="hardware-tag">
                     ZERO-GRAVITY SILICONE • DREAM-DASHBOARD
                   </div>
                 </div>
               </div>
             </div>
 
-            <!-- Subtle Slide Navigation (Dots, Auto-Cycle Toggle, Prev/Next) -->
-            <div class="relative z-10 px-3.5 sm:px-5 pb-2 flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-1.5" id="billboardDots"></div>
-              <div class="flex items-center gap-1.5">
-                <button id="autoCycleBtn" type="button"
-                  class="px-2.5 py-1 rounded-lg text-[10px] sm:text-xs font-mono font-bold bg-[#F5EFE0]/90 text-[#1A1D20] border border-[#1A1D20]/20 hover:bg-[#EFE9DA] transition flex items-center gap-1.5 cursor-pointer">
-                  <span id="autoDot" class="w-1.5 h-1.5 rounded-full bg-[#1E78FF] animate-pulse"></span>
+            <!-- Subtle Slide Navigation -->
+            <div class="nav-controls-bar">
+              <div class="dots-group" id="billboardDots"></div>
+              <div class="buttons-group">
+                <button id="autoCycleBtn" type="button" class="nav-btn">
+                  <span id="autoDot" class="auto-dot"></span>
                   <span id="autoLabel">AUTO</span>
                 </button>
-                <button id="prevSlideBtn" type="button" aria-label="Previous Slide"
-                  class="px-2.5 py-1 rounded-lg text-[10px] sm:text-xs font-mono font-bold bg-[#F5EFE0]/90 text-[#1A1D20] border border-[#1A1D20]/20 hover:bg-[#1A1D20] hover:text-[#F5EFE0] transition cursor-pointer">
+                <button id="prevSlideBtn" type="button" aria-label="Previous Slide" class="nav-btn">
                   ← PREV
                 </button>
-                <button id="nextSlideBtn" type="button" aria-label="Next Slide"
-                  class="px-2.5 py-1 rounded-lg text-[10px] sm:text-xs font-mono font-bold bg-[#F5EFE0]/90 text-[#1A1D20] border border-[#1A1D20]/20 hover:bg-[#1A1D20] hover:text-[#F5EFE0] transition cursor-pointer">
+                <button id="nextSlideBtn" type="button" aria-label="Next Slide" class="nav-btn">
                   NEXT →
                 </button>
               </div>
             </div>
 
             <!-- Bottom Scrolling LED Ticker -->
-            <div class="ticker-bar relative z-10 border-t border-black/15 py-2 overflow-hidden">
-              <div id="tickerTrack" class="ticker-track font-mono text-[11px] sm:text-xs tracking-widest uppercase"></div>
+            <div class="ticker-bar">
+              <div id="tickerTrack" class="ticker-track"></div>
             </div>
           </div>
         </div>
 
-        <!-- Compact Twin Sturdy Dark Support Posts Extending Into Skyline -->
+        <!-- Twin Sturdy Dark Support Posts -->
         <div class="twin-posts-layer" aria-hidden="true">
           <div class="billboard-post"></div>
           <div class="billboard-post"></div>
@@ -602,9 +1049,6 @@
     </div>
   </main>
 
-  <!-- ========================================================================
-       BILLBOARD PLAYBACK & 4-STAGE EEG WAVEFORM ENGINE
-       ======================================================================== -->
   <script>
     (function () {
       const CAMPAIGNS = [
@@ -710,16 +1154,16 @@
 
       function renderTicker(text) {
         tickerTrack.innerHTML = `
-          <span class="mx-6 flex items-center gap-4">
-            <span class="text-[#27A8FF]">◆</span>
+          <span class="ticker-segment">
+            <span style="color:#27A8FF;">◆</span>
             <span>${escapeHtml(text)}</span>
-            <span class="text-[#D95338]">◆</span>
+            <span style="color:#D95338;">◆</span>
             <span>${escapeHtml(text)}</span>
           </span>
-          <span class="mx-6 flex items-center gap-4" aria-hidden="true">
-            <span class="text-[#27A8FF]">◆</span>
+          <span class="ticker-segment" aria-hidden="true">
+            <span style="color:#27A8FF;">◆</span>
             <span>${escapeHtml(text)}</span>
-            <span class="text-[#D95338]">◆</span>
+            <span style="color:#D95338;">◆</span>
             <span>${escapeHtml(text)}</span>
           </span>
         `;
@@ -742,18 +1186,17 @@
         eegActiveWindowLabel.textContent = slide.eegWindow;
 
         document.querySelectorAll('.billboard-dot').forEach((dot, idx) => {
-          dot.className = idx === currentSlideIndex
-            ? 'billboard-dot w-6 h-2 rounded-full bg-[#1E78FF] transition-all cursor-pointer'
-            : 'billboard-dot w-2 h-2 rounded-full bg-[#1A1D20]/30 hover:bg-[#1A1D20]/60 transition-all cursor-pointer';
+          dot.classList.toggle('active', idx === currentSlideIndex);
         });
       }
 
       function initDots() {
+        billboardDots.innerHTML = '';
         CAMPAIGNS.forEach((camp, idx) => {
           const dot = document.createElement('button');
           dot.type = 'button';
           dot.setAttribute('aria-label', `Slide ${camp.id}`);
-          dot.className = 'billboard-dot w-2 h-2 rounded-full bg-[#1A1D20]/30 transition-all cursor-pointer';
+          dot.className = 'billboard-dot';
           dot.addEventListener('click', () => {
             applyCampaignSlide(idx);
             if (autoRotateEnabled) startAutoRotate();
@@ -773,11 +1216,11 @@
         autoRotateEnabled = !autoRotateEnabled;
         if (autoRotateEnabled) {
           autoLabel.textContent = 'AUTO';
-          autoDot.className = 'w-1.5 h-1.5 rounded-full bg-[#1E78FF] animate-pulse';
+          autoDot.classList.remove('paused');
           startAutoRotate();
         } else {
           autoLabel.textContent = 'PAUSED';
-          autoDot.className = 'w-1.5 h-1.5 rounded-full bg-[#D95338]';
+          autoDot.classList.add('paused');
           if (autoRotateTimer) {
             clearInterval(autoRotateTimer);
             autoRotateTimer = null;
@@ -795,20 +1238,14 @@
         if (autoRotateEnabled) startAutoRotate();
       });
 
-      function handleTilt(clientX, clientY) {
-        const normX = clientX / window.innerWidth - 0.5;
-        const normY = clientY / window.innerHeight - 0.5;
-        const rotY = DEFAULT_ROT_Y + normX * 14;
-        const rotX = DEFAULT_ROT_X - normY * 10;
+      // Desktop mouse tilt only (no touchmove tilt so mobile touch never shifts the rig)
+      window.addEventListener('mousemove', (e) => {
+        const normX = e.clientX / window.innerWidth - 0.5;
+        const normY = e.clientY / window.innerHeight - 0.5;
+        const rotY = DEFAULT_ROT_Y + normX * 12;
+        const rotX = DEFAULT_ROT_X - normY * 8;
         billboardRig.style.transform = `rotateY(${rotY.toFixed(2)}deg) rotateX(${rotX.toFixed(2)}deg)`;
-      }
-
-      window.addEventListener('mousemove', (e) => handleTilt(e.clientX, e.clientY));
-      window.addEventListener('touchmove', (e) => {
-        if (e.touches && e.touches.length > 0) {
-          handleTilt(e.touches[0].clientX, e.touches[0].clientY);
-        }
-      }, { passive: true });
+      });
 
       window.addEventListener('keydown', (e) => {
         if (e.key === 'ArrowRight') {
@@ -820,43 +1257,58 @@
         }
       });
 
+      // Fit entire billboard rig cleanly inside any mobile or desktop viewport without scrolling
+      function fitBillboardToViewport() {
+        billboardRig.style.transform = `rotateY(${DEFAULT_ROT_Y}deg) rotateX(${DEFAULT_ROT_X}deg) scale(1)`;
+        const rect = billboardRig.getBoundingClientRect();
+        const availW = window.innerWidth - 24;
+        const availH = window.innerHeight - 20;
+        if (rect.width > 0 && rect.height > 0) {
+          const scale = Math.min(1, availW / rect.width, availH / rect.height);
+          billboardRig.style.transform = `rotateY(${DEFAULT_ROT_Y}deg) rotateX(${DEFAULT_ROT_X}deg) scale(${scale.toFixed(3)})`;
+        }
+      }
+
       // Multi-Colored 4-Stage EEG Waveform Canvas (AWAKE / LIGHT / DEEP / REM)
       const eegCanvas = document.getElementById('eegCanvas');
       const eegCtx = eegCanvas.getContext('2d');
       let wavePhase = 0;
+      let canvasW = 0;
+      let canvasH = 0;
 
       function resizeEegCanvas() {
         const rect = eegCanvas.parentElement.getBoundingClientRect();
-        if (rect.width > 0 && rect.height > 0) {
-          eegCanvas.width = Math.floor(rect.width * (window.devicePixelRatio || 1));
-          eegCanvas.height = Math.floor(rect.height * (window.devicePixelRatio || 1));
-        }
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = Math.max(120, Math.floor(rect.width));
+        const h = Math.max(36, Math.floor(rect.height));
+        canvasW = Math.floor(w * dpr);
+        canvasH = Math.floor(h * dpr);
+        eegCanvas.width = canvasW;
+        eegCanvas.height = canvasH;
       }
 
       function drawEegWaves() {
-        const w = eegCanvas.width;
-        const h = eegCanvas.height;
-        if (w === 0 || h === 0) {
+        if (canvasW === 0 || canvasH === 0) {
           requestAnimationFrame(drawEegWaves);
           return;
         }
 
-        eegCtx.clearRect(0, 0, w, h);
+        eegCtx.clearRect(0, 0, canvasW, canvasH);
 
         const stages = [
-          { yRatio: 0.18, color: '#D95338', freq: 0.085, amp: h * 0.065, speed: 0.09 },
-          { yRatio: 0.40, color: '#E0A82E', freq: 0.052, amp: h * 0.085, speed: 0.065 },
-          { yRatio: 0.64, color: '#537A76', freq: 0.028, amp: h * 0.13, speed: 0.04 },
-          { yRatio: 0.85, color: '#3B6FA8', freq: 0.048, amp: h * 0.105, speed: 0.075 }
+          { yRatio: 0.18, color: '#D95338', freq: 0.085, amp: canvasH * 0.065, speed: 0.09 },
+          { yRatio: 0.40, color: '#E0A82E', freq: 0.052, amp: canvasH * 0.085, speed: 0.065 },
+          { yRatio: 0.64, color: '#537A76', freq: 0.028, amp: canvasH * 0.13, speed: 0.04 },
+          { yRatio: 0.85, color: '#3B6FA8', freq: 0.048, amp: canvasH * 0.105, speed: 0.075 }
         ];
 
         stages.forEach((st) => {
           eegCtx.beginPath();
           eegCtx.strokeStyle = st.color;
-          eegCtx.lineWidth = Math.max(1.8, w / 250);
-          const baseY = h * st.yRatio;
+          eegCtx.lineWidth = Math.max(1.8, canvasW / 240);
+          const baseY = canvasH * st.yRatio;
 
-          for (let x = 0; x <= w; x += 3) {
+          for (let x = 0; x <= canvasW; x += 3) {
             const modulation = Math.sin(x * 0.015 + wavePhase * 0.5);
             const y = baseY + Math.sin(x * st.freq + wavePhase * (st.speed * 22)) * st.amp * modulation;
             if (x === 0) eegCtx.moveTo(x, y);
@@ -869,15 +1321,32 @@
         requestAnimationFrame(drawEegWaves);
       }
 
-      window.addEventListener('resize', resizeEegCanvas);
-
-      window.addEventListener('load', () => {
+      let initialized = false;
+      function initBillboard() {
+        if (initialized) return;
+        initialized = true;
         initDots();
         renderTicker(TICKER_TEXT);
         applyCampaignSlide(0);
         startAutoRotate();
+        fitBillboardToViewport();
         resizeEegCanvas();
         drawEegWaves();
+      }
+
+      window.addEventListener('resize', () => {
+        fitBillboardToViewport();
+        resizeEegCanvas();
+      });
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initBillboard);
+      } else {
+        initBillboard();
+      }
+      window.addEventListener('load', () => {
+        fitBillboardToViewport();
+        resizeEegCanvas();
       });
     })();
   </script>
